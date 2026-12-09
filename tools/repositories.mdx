@@ -6,31 +6,10 @@ icon: "wrench"
 mode: "wide"
 ---
 
-The official ARC-AGI-3 tools support building agents, testing them against games, and submitting them to the
-[ARC Prize competition on Kaggle](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3).
-This overview describes all official tools, starting from the most complete one.
+The official tools support building agents and testing them against ARC-AGI-3 games.
+This overview describes the available tools, their purposes, and how they relate to each other.
 
 All repositories are open source, so you can inspect how each of them works.
-
-
-## ARC-AGI-3-Kaggle-Starter
-<div className="repository-links">
-  <div>
-    <GitHub.Repo repo="arcprize/ARC-AGI-3-Kaggle-Starter" variant="flat"/>
-  </div>
-  <div>
-    <Card title="Documentation" icon="book-open" href="./ARC-AGI-3-Kaggle-Starter/arc-prize-2026" horizontal arrow />
-  </div>
-</div>
-
-The **Kaggle Starter** brings local development and Kaggle submission into one project.
-Start here if you want to build an agent and enter the competition.
-
-It includes a working random agent, scripts for testing your agent locally on public games, and utilities for packaging
-your code into a Kaggle notebook, uploading it, and checking its run status. You can focus on improving the agent's decisions
-while the starter handles the surrounding setup. The final competition submission is made through Kaggle after the notebook finishes running.
-
-Internally, the starter uses **ARC-AGI-3-Agents** as its agent framework.
 
 
 ## ARC-AGI-3-Agents
@@ -43,12 +22,10 @@ Internally, the starter uses **ARC-AGI-3-Agents** as its agent framework.
   </div>
 </div>
 
-**ARC-AGI-3-Agents** provides the structure for building and running agents.
+**ARC-AGI-3-Agents** is the most comprehensive tool for building and running agents.
 It includes an agent base class, example agents, and utilities for running agents across all benchmark games and recording their play.
 
 You supply the logic that chooses actions and decides when to stop, while the framework manages the interaction loop around those decisions.
-You can use this repository directly to experiment with agents outside the Kaggle Starter workflow, for example to focus on development without
-focusing on making official competition submissions.
 
 To communicate with the environments, the framework uses the **ARC-AGI Toolkit**.
 
@@ -67,7 +44,7 @@ The **ARC-AGI Toolkit** is the Python interface for interacting with ARC-AGI-3 e
 It handles finding and initializing games, sending actions, receiving observations, and managing scorecards.
 
 For online play, it sends API requests to the servers hosting the games. It also supports downloading available games and running them
-locally, with a common interface for both modes. You can use the toolkit directly if you want to interact with individual ARC-AGI-3 games directly.
+locally, with a common interface for both modes. You can use the toolkit if you want to interact with individual ARC-AGI-3 games directly.
 
 The games themselves are built on **ARCEngine**.
 
@@ -95,3 +72,26 @@ Explore this repository if you want to understand how the environments work inte
 The **benchmarking harness** provides a repeatable way to evaluate LLM-based agents against ARC-AGI-3 games.
 
 You choose a model configuration and one or more games; the harness runs the evaluation, records each run, and produces an online scorecard.
+
+
+## 2026 Competition Archive – Kaggle Starter
+<div className="repository-links">
+  <div>
+    <GitHub.Repo repo="arcprize/ARC-AGI-3-Kaggle-Starter" variant="flat"/>
+  </div>
+  <div>
+    <Card title="Documentation" icon="book-open" href="./ARC-AGI-3-Kaggle-Starter/arc-prize-2026" horizontal arrow />
+  </div>
+</div>
+ 
+<Info>
+This repository is retained as a reference for the 2026 ARC Prize competition, which has concluded.
+</Info>
+
+The **Kaggle Starter** was the official starting point for building agents locally
+and submitting them to the [2026 ARC Prize competition on Kaggle](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3).
+
+It includes a working random agent, scripts for testing your agent locally on public games, and utilities for packaging
+your code into a Kaggle notebook, uploading it, and checking its run status.
+
+Internally, the starter uses **ARC-AGI-3-Agents** as its agent framework.

@@ -16,52 +16,50 @@ so an agent might encounter a game controlled by directions, mouse clicks, or a 
 
 | Action | Meaning |
 |---|---|
-| `RESET`   | Initializes play or resets the current level; full game resets are restricted in competition mode. |
+| `RESET`   | Initializes play or resets the current level. Two consecutive resets restart the entire game by default, except in competition mode. See [Reset Action](#reset-action) for details. |
 | `ACTION1` | Directional action associated with up. |
 | `ACTION2` | Directional action associated with down. |
 | `ACTION3` | Directional action associated with left. |
 | `ACTION4` | Directional action associated with right. |
 | `ACTION5` | A game-specific special action, such as interacting, rotating, or confirming a choice. |
-| `ACTION6` | A mouse click at a chosen position on the grid. This action is considered "complex" as opposed to all others, that are "simple".|
+| `ACTION6` | A mouse click at a specified grid position. See [Mouse Click Action](#mouse-click-action) for details. |
 | `ACTION7` | Undo action. |
 
 The controls are shared across games, but their effects depend on each game's mechanics. An agent must discover what an action does
 by trying it and observing the result.
 
 <Info>
-A game's action space stays constant for each game.
+A game's action space stays constant throughout gameplay.
 </Info>
-
----
-
-## Choosing Where to Click
-
-Most actions need only to get selected to take effect, but a mouse click also requires a position: an **x coordinate** and a **y coordinate**, each from 0 to 63.
-
-- **x** specifies the column, increasing from left to right.
-- **y** specifies the row, increasing from top to bottom.
-- **(0, 0)** is the top-left cell; **(63, 63)** is the bottom-right cell.
-
-This means that a click represents a choice among 4096 grid positions.
-The agent is only told whether clicking is supported, but must discover where it makes sense to click by itself.
-
-For example, knowing that a game supports clicks does not reveal whether a specific cell is a valid destination.
-Those relationships have to be learned.
 
 ---
 
 ## Reset Action
 
-`RESET` is an always-available action for resetting the game, that is not included in the game's specific action space.
+`RESET` is always available and is not included in the game's action space.
 
-After `GAME_OVER` game state, play can only resume through a reset action.
+After reaching the `GAME_OVER` state, play can only resume through a reset.
 
 The scope of a reset depends on the setting:
 
-- **During development:** A reset normally restarts the current level. With the default engine behavior, resetting again before taking a numbered action restarts the full game. Setting `ONLY_RESET_LEVELS=true` restricts resets to the current level while the game is unfinished.
+- **During development:** A reset normally restarts the current level. With the default engine behavior,
+resetting again before taking a numbered action restarts the full game.
+Setting `ONLY_RESET_LEVELS=true` restricts resets to the current level while the game is unfinished.
 - **During competition:** Full game resets are restricted. A reset retries the current level and preserves progress through earlier levels.
 
 <Info>
 Retrying a level does not erase the actions already spent on it. Level resets count toward the action total used for scoring.
 See [Competition Mode](/tools/ARC-AGI-Toolkit/competition_mode) for the other evaluation restrictions.
 </Info>
+
+---
+
+## Mouse Click Action
+
+Unlike other actions, `ACTION6` is a complex action because it requires two additional parameters: an **x coordinate** and a **y coordinate**, each ranging from 0 to 63.
+
+- **x** specifies the column, increasing from left to right.
+- **y** specifies the row, increasing from top to bottom.
+- **(0, 0)** is the top-left cell; **(63, 63)** is the bottom-right cell.
+
+The agent is told whether clicking is supported but must discover which grid positions are meaningful through interaction with the environment.
