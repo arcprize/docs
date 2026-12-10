@@ -35,6 +35,8 @@
 - Language tags on all code blocks
 - Alt text on all images
 - Relative paths for internal links
+- Use normal sentence capitalization for descriptive link text; capitalize the first word of standalone labels
+- Preserve capitalization when explicitly linking by a page, sidebar, section, or navigation title
 
 ## Do not
 - Skip frontmatter on any MDX file
