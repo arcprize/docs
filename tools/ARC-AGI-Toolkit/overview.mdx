@@ -1,0 +1,147 @@
+---
+title: "ARC-AGI Toolkit Quickstart"
+description: "Getting started with the ARC-AGI Toolkit"
+sidebarTitle: "Quickstart"
+icon: "file"
+---
+
+The ARC-AGI Toolkit is an open-source Python SDK for ARC-AGI-3 environments, geared towards researchers looking to make progress on ARC-AGI-3.
+
+The Toolkit enables:
+- **Local development** — Run your agents locally without needing the API, built on top of the [ARC-AGI-3 game engine](https://github.com/arcprize/ARCEngine)
+- **Customization** — Edit existing games and create new ones
+- **Flexibility** — Interact with environments locally or via API
+
+## Quickstart
+
+### Prerequisites
+
+- Python 3.12 or later.
+- Internet access on the first run to discover and download a public game. Subsequent local runs can use the downloaded files.
+
+### 1. Install the Toolkit
+
+In your Python environment, run:
+
+```bash
+python -m pip install arc-agi
+```
+
+If you use uv in an existing project, run `uv add arc-agi` instead and use `uv run python play.py` below.
+
+### 2. Set your API key (optional)
+
+```bash
+export ARC_API_KEY="your-api-key-here"
+```
+
+If no key is provided, the Toolkit requests an anonymous key when needed. Registered keys provide access to additional public games.
+See [API Keys](/tools/api-keys) for details.
+
+### 3. Play a game
+
+Save this as `play.py`:
+
+```python
+import random
+
+import arc_agi
+from arcengine import GameState
+
+arc = arc_agi.Arcade()
+env = arc.make("ls20", render_mode="terminal")
+if env is None:
+    raise RuntimeError("Could not create the game; check connectivity and available games")
+
+for _ in range(10):
+    action = random.choice(env.action_space)
+    data = {"x": 32, "y": 32} if action.is_complex() else {}
+    observation = env.step(action, data=data)
+    if observation is None:
+        raise RuntimeError("The game did not return an observation")
+    if observation.state == GameState.WIN:
+        break
+    if observation.state == GameState.GAME_OVER:
+        env.reset()
+
+scorecard = arc.close_scorecard()
+if scorecard is not None:
+    print(scorecard.model_dump_json(indent=2))
+```
+
+Run it:
+
+```bash
+python play.py
+```
+
+You should see the game render in your terminal, followed by a scorecard. Random actions may complete no levels and score zero;
+this example checks the interaction loop, rather than demonstrating a solver.
+
+The default `NORMAL` mode can download public games and run them locally. For online scorecards and replays,
+select `OperationMode.ONLINE`; for runs using only files already on disk, select `OperationMode.OFFLINE`.
+See [Local vs Online](/tools/ARC-AGI-Toolkit/local-vs-online).
+
+## Next Steps
+
+- [Minimal Example](./minimal) — A complete script example
+- [List Games](./list-games) — Discover available games
+- [Local vs Online](/tools/ARC-AGI-Toolkit/local-vs-online) — Choose how to run games
+
+## Changelog
+## [0.9.9] - 2026-06-10
+
+### Updated
+- Remote action failures now include the HTTP response body in error logs
+
+## [0.9.8] - 2026-04-17
+
+### Fixed
+- Full game resets occurring in competition mode
+
+## [0.9.7] - 2026-04-14
+
+### Updated
+- Increased the per-level score cap from 100% to 115% and capped each game by the weighted maximum for its completed levels
+
+### Fixed
+- Memory leaks related to dynamically loaded game code and GUID mismatches
+
+## [0.9.6] - 2026-03-21
+
+### Fixed
+- Scoring updates after a command was received in the `GAME_OVER` state
+
+## [0.9.5] - 2026-03-19
+
+### Fixed
+- Scorecards not updating when `ONLY_RESET_LEVELS` was set
+
+## [0.9.4] - 2026-03-10
+
+### Added
+- `include_frame_data` parameter for `make()` and `listen_and_serve()`
+
+## [0.9.3] - 2026-03-09
+
+### Added
+- `OperationMode.COMPETITION` method, see [Competition Mode](./competition_mode)
+- Official Scoring
+  - The average for an individual game is now weighted by the level index (1-indexed)
+  - Score for an individual level is now squared.  A score of `0.5` now becomes `0.25`
+
+### Fixed
+- Continued fixes for 404 Scorecard not found
+
+## [0.9.2] - 2026-02-26
+
+### Added
+- `listen_and_serve` method, see [Listen And Serve](./listen_and_serve)
+
+### Fixed
+- 404 Scorecard not found about 50% of the time when in `ONLINE` mode
+- Game source being downloaded even if local copy already exists
+
+## [0.9.1] - 2026-01-29
+
+Initial Release

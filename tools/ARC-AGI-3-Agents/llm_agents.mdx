@@ -1,0 +1,86 @@
+---
+title: "LLM Agents"
+description: "Language model agents for ARC-AGI-3."
+icon: "dices"
+---
+
+### [LLM Agent](https://github.com/arcprize/ARC-AGI-3-Agents/blob/main/agents/templates/llm_agents.py#L16)
+- Standard OpenAI API agent that observes the game state and chooses actions using function
+  calling, maintains conversation history with 10-message limit.
+- Default Model: gpt-4o-mini
+- Usage: `--agent=llm`
+
+### [Fast LLM Agent](https://github.com/arcprize/ARC-AGI-3-Agents/blob/4743e7d0aaae0ded0d98a89a7e282e63564cd58b/agents/templates/llm_agents.py#L472)
+- Skips the separate observation-generation model call (`DO_OBSERVATION=False`). It still receives the game frame when choosing an action.
+- Default Model: gpt-4o-mini
+- Usage: `--agent=fastllm` 
+
+### [ReasoningLLM](https://github.com/arcprize/ARC-AGI-3-Agents/blob/4743e7d0aaae0ded0d98a89a7e282e63564cd58b/agents/templates/llm_agents.py#L403)
+- Uses o4-mini and attaches model response and token metadata to `action.reasoning`. Treat these fields as template-specific logging, rather than a guarantee that private model reasoning or accurate reasoning-token totals are available.
+- Default Model: o4-mini
+- Usage: `--agent=reasoningllm` 
+
+### [GuidedLLM](https://github.com/arcprize/ARC-AGI-3-Agents/blob/4743e7d0aaae0ded0d98a89a7e282e63564cd58b/agents/templates/llm_agents.py#L496)
+- Uses o3 with high reasoning effort and includes explicit game-specific rules/strategy in the prompt. This template is for education purposes only, it won't generalize to other games.
+- Default Model: o3
+- Usage: `--agent=guidedllm` 
+
+### Example Usage
+
+```bash
+# Run LLM agent on a specific game
+uv run main.py --agent=llm --game=ls20
+
+# Run fast LLM agent on all games
+uv run main.py --agent=fastllm
+```
+
+## Benchmarking your LLM agent
+
+If you are comparing prompts, model versions, or agent architectures, use the benchmarking tooling to produce repeatable scorecards and replays. It is designed to get you from zero to benchmarking quickly and works well alongside the LLM agent templates.
+
+- [Benchmarking Tooling (BETA)](/tools/ARC-AGI-3-Benchmarking/benchmarking-agent)
+
+## Handling Malformed Outputs
+
+The templates use model function or tool calls to choose actions. If you build a custom text- or JSON-based agent,
+validate the model's response before submitting it to the environment. Numbered actions range from `ACTION1` through
+`ACTION7`, but only the IDs in the observation's `available_actions` are supported by that game. `RESET` is handled separately.
+
+For example, you can ask your model to return one JSON object:
+
+```json
+{"action": "ACTION6", "x": 32, "y": 32}
+```
+
+The helper below accepts this format and raises `ValueError` for malformed JSON, unsupported actions, or invalid click coordinates.
+Your agent can catch that error and request a corrected response before sending an action to the environment.
+
+```python
+import json
+
+from arcengine import GameAction
+
+
+def parse_action(model_response: str, available_actions: list[int]) -> GameAction:
+    """Validate a custom agent's JSON response before acting."""
+    payload = json.loads(model_response)
+    if not isinstance(payload, dict) or not isinstance(payload.get("action"), str):
+        raise ValueError("Expected an object with an action name")
+
+    action = GameAction.from_name(payload["action"])
+    if action is not GameAction.RESET and action.value not in available_actions:
+        raise ValueError("Action is not available in this game")
+
+    if action.is_complex():
+        coordinates = {key: payload.get(key) for key in ("x", "y")}
+        if any(type(value) is not int or not 0 <= value <= 63 for value in coordinates.values()):
+            raise ValueError("ACTION6 requires integer x and y coordinates from 0 to 63")
+        action.set_data(coordinates)
+
+    return action
+```
+
+Use a bounded retry policy for invalid model responses. If you implement a fallback action, select it from the game's
+available actions and supply coordinates for `ACTION6`. A reset is appropriate after `GAME_OVER`; arbitrary retries
+or fallback game actions can affect the score and should be included in your evaluation description.

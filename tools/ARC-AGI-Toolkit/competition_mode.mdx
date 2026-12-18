@@ -1,0 +1,28 @@
+---
+title: "Competition Mode"
+description: "Running in Competition Mode"
+---
+
+## Overview
+
+Competition mode applies the following evaluation restrictions. Leaderboard eligibility and submission requirements
+are determined by the relevant competition or leaderboard.
+
+- Environments must be interacted with via the API
+- Scoring is against all available environments, even if you choose not to interact with them
+- Only _Level Resets_ are permitted, _Game Resets_ are not allowed and become _Level Resets_
+- Can only interact (call `make`) a single time for each environment
+- Can only open a single Scorecard
+- Cannot get scoring of an inflight scorecard, `get_scorecard` does not work
+
+**Note:** The Kaggle Competition is forced into this mode.
+
+### Example
+
+```python
+from arc_agi import Arcade, OperationMode
+
+arc = Arcade(operation_mode=OperationMode.COMPETITION)
+```
+
+You can also set the ENVVAR of `OPERATION_MODE=COMPETITION`.

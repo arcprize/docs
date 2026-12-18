@@ -1,0 +1,42 @@
+---
+title: "Agents Quickstart"
+sidebarTitle: "Quickstart"
+description: "Build AI agents for ARC-AGI-3 environments"
+icon: "bot"
+---
+
+Get started with the [ARC-AGI-3 Agents repo](https://github.com/arcprize/ARC-AGI-3-Agents).
+
+Watch the [Agent Quickstart tutorial video](https://www.youtube.com/watch?v=xEVg9dcJMkw).
+
+## Prerequisites
+
+- Python 3.12 or later.
+- [uv](https://docs.astral.sh/uv/getting-started/installation/).
+
+## Step 1: Clone the Repo
+
+```bash
+git clone https://github.com/arcprize/ARC-AGI-3-Agents.git
+cd ARC-AGI-3-Agents
+uv sync
+```
+
+Make sure you have your `ARC_API_KEY` populated in your environment variables. See [API Keys](/tools/api-keys) for setup instructions.
+
+## Step 2: Run an Agent
+
+Run the random agent on the `ls20` game:
+
+```bash
+uv run main.py --agent=random --game=ls20
+```
+
+The framework saves a local [recording](/tools/recordings). To get an online scorecard and replay,
+set `OPERATION_MODE=online` along with your `ARC_API_KEY` before running the agent.
+
+## Next Steps
+
+- [Create Your Own Agent](/tools/ARC-AGI-3-Agents/create-agent) — Build a custom agent
+- [LLM Agents](/tools/ARC-AGI-3-Agents/llm_agents) — Build agents powered by LLMs
+- [Partner Templates](/tools/ARC-AGI-3-Agents/partner_templates/agentops) — Start from partner-provided templates

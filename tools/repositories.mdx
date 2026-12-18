@@ -1,0 +1,97 @@
+---
+title: "Official repositories"
+sidebarTitle: "Repositories"
+description: "Summary of all the official tools for ARC-AGI-3"
+icon: "wrench"
+mode: "wide"
+---
+
+The official tools support building agents and testing them against ARC-AGI-3 games.
+This overview describes the available tools, their purposes, and how they relate to each other.
+
+All repositories are open source, so you can inspect how each of them works.
+
+
+## ARC-AGI-3-Agents
+<div className="repository-links">
+  <div>
+    <GitHub.Repo repo="arcprize/ARC-AGI-3-Agents" variant="flat"/>
+  </div>
+  <div>
+    <Card title="Documentation" icon="book-open" href="./ARC-AGI-3-Agents/agents-quickstart" horizontal arrow />
+  </div>
+</div>
+
+**ARC-AGI-3-Agents** is the most comprehensive tool for building and running agents.
+It includes an agent base class, example agents, and utilities for running agents across all benchmark games and recording their play.
+
+You supply the logic that chooses actions and decides when to stop, while the framework manages the interaction loop around those decisions.
+
+To communicate with the environments, the framework uses the **ARC-AGI Toolkit**.
+
+
+## ARC-AGI Toolkit
+<div className="repository-links">
+  <div>
+    <GitHub.Repo repo="arcprize/ARC-AGI" variant="flat"/>
+  </div>
+  <div>
+    <Card title="Documentation" icon="book-open" href="./ARC-AGI-Toolkit/overview" horizontal arrow />
+  </div>
+</div>
+
+The **ARC-AGI Toolkit** is the Python interface for interacting with ARC-AGI-3 environments.
+It handles finding and initializing games, sending actions, receiving observations, and managing scorecards.
+
+For online play, it sends API requests to the servers hosting the games. It also supports downloading available games and running them
+locally, with a common interface for both modes. You can use the toolkit if you want to interact with individual ARC-AGI-3 games directly.
+
+The games themselves are built on **ARCEngine**.
+
+
+## ARCEngine
+<GitHub.Repo repo="arcprize/ARCEngine" variant="flat"/>
+
+**ARCEngine** is the Python game engine that ARC-AGI-3 games are built on.
+It provides the building blocks for sprites, levels, collisions, and rendering,
+along with all the machinery that processes actions and produces game frames.
+
+Explore this repository if you want to understand how the environments work internally or build your own games.
+
+
+## ARC-AGI-3-Benchmarking
+<div className="repository-links">
+  <div>
+    <GitHub.Repo repo="arcprize/arc-agi-3-benchmarking" variant="flat"/>
+  </div>
+  <div>
+    <Card title="Documentation" icon="book-open" href="./ARC-AGI-3-Benchmarking/benchmarking-agent" horizontal arrow />
+  </div>
+</div>
+
+The **benchmarking harness** provides a repeatable way to evaluate LLM-based agents against ARC-AGI-3 games.
+
+You choose a model configuration and one or more games; the harness runs the evaluation, records each run, and produces an online scorecard.
+
+
+## 2026 Competition Archive – Kaggle Starter
+<div className="repository-links">
+  <div>
+    <GitHub.Repo repo="arcprize/ARC-AGI-3-Kaggle-Starter" variant="flat"/>
+  </div>
+  <div>
+    <Card title="Documentation" icon="book-open" href="./ARC-AGI-3-Kaggle-Starter/arc-prize-2026" horizontal arrow />
+  </div>
+</div>
+ 
+<Info>
+This repository is retained as a reference for the 2026 ARC Prize competition, which has concluded.
+</Info>
+
+The **Kaggle Starter** was the official starting point for building agents locally
+and submitting them to the [2026 ARC Prize competition on Kaggle](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-3).
+
+It includes a working random agent, scripts for testing your agent locally on public games, and utilities for packaging
+your code into a Kaggle notebook, uploading it, and checking its run status.
+
+Internally, the starter uses **ARC-AGI-3-Agents** as its agent framework.

@@ -1,0 +1,64 @@
+---
+title: "Scorecards"
+description: "Keeping track of agent performance"
+---
+
+Scorecards aggregate the results from your agent's [game](/theory/intro-to-games) performance.
+
+## Ways to Get a Scorecard
+
+- **Manually** — See [Full Play Test](/REST-API/full-play-test) for details
+- **Python Toolkit** — See [Get Scorecard](/tools/ARC-AGI-Toolkit/get-scorecard) guide
+- **Swarm** — Running a [swarm](/tools/ARC-AGI-3-Agents/swarms) will automatically open/close a scorecard for each agent
+
+For game runs done via the API, scorecards can be viewed online at https://arcprize.org/scorecards and https://arcprize.org/scorecards/`scorecard_id`.
+
+## Scorecard Fields
+
+| Field | Description |
+|-------|-------------|
+| `card_id` | Unique scorecard ID |
+| `score` | Average of the best score for each environment |
+| `environments` | Per-environment runs, scores, action counts, completed levels, and reset counts |
+| `tags_scores` | Aggregate results grouped by game metadata tags |
+| `total_environments_completed` | Number of environments with a winning run |
+| `total_levels_completed` | Levels completed across the best environment runs |
+| `total_actions` | Actions taken across all recorded runs |
+| `tags` | Labels used to categorize and filter scorecards (e.g., `["experiment1", "v2.0", "test"]`) |
+| `source_url` | Optional source or provenance URL |
+| `opaque` | Optional JSON-serializable metadata |
+| `competition_mode` | Whether competition restrictions apply to the scorecard |
+
+```python
+import arc_agi
+
+arc = arc_agi.Arcade()
+
+scorecard_id = arc.create_scorecard(
+    tags=["experiment", "my-awesome-agent-v5-final-final"],
+    source_url="https://github.com/arcprize/docs",
+    opaque={"custom_field": "any data"}
+)
+```
+
+For more information, see [Create Scorecard](/tools/ARC-AGI-Toolkit/create-scorecard).
+
+## Coverage and Comparisons
+
+In the default `NORMAL` mode and in `OFFLINE` mode, local scorecards aggregate the games you played.
+In [competition mode](./competition_mode), the scorecard includes all available evaluation games, including unplayed games with zero scores.
+A scorecard for a selected set of games should not be reported as a full-dataset benchmark result.
+
+When sharing results, include the dataset, games and versions, coverage, model configuration, and harness.
+For LLM evaluations, distinguish the [Standard and Provider Adapter harnesses](/tools/ARC-AGI-3-Benchmarking/benchmarking-agent#standard-and-provider-adapter-harnesses).
+
+## Sharing
+
+Scorecards are not public, however you can share [replays](/tools/recordings) from scorecards created via the API with others. Local scorecards cannot be shared.
+
+### Notes
+
+- Close scorecards explicitly when your run ends. The Toolkit's scorecard manager defaults to a 15-minute inactivity timeout;
+  server settings can override the timeout.
+- An online scorecard is a record of a run. Publication on a leaderboard is a separate process with its own eligibility requirements.
+- If you interrupt a run, close its scorecard in your cleanup code where possible. Saved local recordings can help you inspect incomplete runs.

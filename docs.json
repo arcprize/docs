@@ -8,7 +8,7 @@
     "appearance": {
         "default": "dark"
     },
-    "favicon": "images/favicon.png",
+    "favicon": "/media/favicon.png",
     "icons": {
         "library": "lucide"
     },
@@ -21,10 +21,200 @@
         ]
     },
     "logo": {
-        "light": "images/ap-logo-stacked-margins_light.png",
-        "dark": "images/ap-logo-stacked-margins_dark.png",
+        "light": "/media/arc-prize-logo_light.png",
+        "dark": "/media/arc-prize-logo_dark.png",
         "href": "https://arcprize.org"
     },
+    "redirects": [
+        {
+            "source": "/actions",
+            "destination": "/theory/action-space"
+        },
+        {
+            "source": "/add_game",
+            "destination": "/tools/ARC-AGI-Toolkit/add_game"
+        },
+        {
+            "source": "/agents-quickstart",
+            "destination": "/tools/ARC-AGI-3-Agents/agents-quickstart"
+        },
+        {
+            "source": "/api-keys",
+            "destination": "/tools/api-keys"
+        },
+        {
+            "source": "/arc-agi-3",
+            "destination": "/get-started/arc-agi-3-overview"
+        },
+        {
+            "source": "/arc-prize-2026",
+            "destination": "/tools/ARC-AGI-3-Kaggle-Starter/arc-prize-2026"
+        },
+        {
+            "source": "/arc3v1.yaml",
+            "destination": "/REST-API/arc3v1.yaml"
+        },
+        {
+            "source": "/available-games",
+            "destination": "/tools/ARC-AGI-Toolkit/list-games"
+        },
+        {
+            "source": "/benchmarking-agent",
+            "destination": "/tools/ARC-AGI-3-Benchmarking/benchmarking-agent"
+        },
+        {
+            "source": "/changelog",
+            "destination": "/community/changelog"
+        },
+        {
+            "source": "/contributing",
+            "destination": "/community/contributing"
+        },
+        {
+            "source": "/create-agent",
+            "destination": "/tools/ARC-AGI-3-Agents/create-agent"
+        },
+        {
+            "source": "/edit_games",
+            "destination": "/tools/ARC-AGI-Toolkit/edit_games"
+        },
+        {
+            "source": "/faqs",
+            "destination": "/tools/ARC-AGI-Toolkit/overview"
+        },
+        {
+            "source": "/feature-requests",
+            "destination": "/community/feature-requests"
+        },
+        {
+            "source": "/full-play-test",
+            "destination": "/REST-API/full-play-test"
+        },
+        {
+            "source": "/game-schema",
+            "destination": "/theory/observations"
+        },
+        {
+            "source": "/games",
+            "destination": "/theory/intro-to-games"
+        },
+        {
+            "source": "/index",
+            "destination": "/get-started/arc-agi-3-overview"
+        },
+        {
+            "source": "/llm_agents",
+            "destination": "/tools/ARC-AGI-3-Agents/llm_agents"
+        },
+        {
+            "source": "/local-vs-online",
+            "destination": "/tools/ARC-AGI-Toolkit/local-vs-online"
+        },
+        {
+            "source": "/methodology",
+            "destination": "/theory/scoring"
+        },
+        {
+            "source": "/partner_templates/agentops",
+            "destination": "/tools/ARC-AGI-3-Agents/partner_templates/agentops"
+        },
+        {
+            "source": "/partner_templates/anthropic",
+            "destination": "/tools/ARC-AGI-3-Agents/partner_templates/anthropic"
+        },
+        {
+            "source": "/partner_templates/gpt-oss-kaggle",
+            "destination": "/tools/ARC-AGI-3-Agents/partner_templates/gpt-oss-kaggle"
+        },
+        {
+            "source": "/partner_templates/huggingface",
+            "destination": "/tools/ARC-AGI-3-Agents/partner_templates/huggingface"
+        },
+        {
+            "source": "/partner_templates/langchain",
+            "destination": "/tools/ARC-AGI-3-Agents/partner_templates/langchain"
+        },
+        {
+            "source": "/rate_limits",
+            "destination": "/REST-API/rate_limits"
+        },
+        {
+            "source": "/recordings",
+            "destination": "/tools/recordings"
+        },
+        {
+            "source": "/rest_overview",
+            "destination": "/REST-API/rest_overview"
+        },
+        {
+            "source": "/scorecards",
+            "destination": "/tools/ARC-AGI-Toolkit/scorecards"
+        },
+        {
+            "source": "/swarms",
+            "destination": "/tools/ARC-AGI-3-Agents/swarms"
+        },
+        {
+            "source": "/toolkit/arc_agi",
+            "destination": "/tools/ARC-AGI-Toolkit/arc_agi"
+        },
+        {
+            "source": "/toolkit/close-scorecard",
+            "destination": "/tools/ARC-AGI-Toolkit/close-scorecard"
+        },
+        {
+            "source": "/toolkit/competition_mode",
+            "destination": "/tools/ARC-AGI-Toolkit/competition_mode"
+        },
+        {
+            "source": "/toolkit/create-scorecard",
+            "destination": "/tools/ARC-AGI-Toolkit/create-scorecard"
+        },
+        {
+            "source": "/toolkit/environment_wrapper",
+            "destination": "/tools/ARC-AGI-Toolkit/environment_wrapper"
+        },
+        {
+            "source": "/toolkit/get-scorecard",
+            "destination": "/tools/ARC-AGI-Toolkit/get-scorecard"
+        },
+        {
+            "source": "/toolkit/list-actions",
+            "destination": "/tools/ARC-AGI-Toolkit/list-actions"
+        },
+        {
+            "source": "/toolkit/list-games",
+            "destination": "/tools/ARC-AGI-Toolkit/list-games"
+        },
+        {
+            "source": "/toolkit/listen_and_serve",
+            "destination": "/tools/ARC-AGI-Toolkit/listen_and_serve"
+        },
+        {
+            "source": "/toolkit/minimal",
+            "destination": "/tools/ARC-AGI-Toolkit/minimal"
+        },
+        {
+            "source": "/toolkit/overview",
+            "destination": "/tools/ARC-AGI-Toolkit/overview"
+        },
+        {
+            "source": "/toolkit/render-games",
+            "destination": "/tools/ARC-AGI-Toolkit/render-games"
+        },
+        {
+            "source": "/toolkit/repl",
+            "destination": "/tools/ARC-AGI-Toolkit/overview"
+        },
+        {
+            "source": "/toolkit/submit-action",
+            "destination": "/tools/ARC-AGI-Toolkit/submit-action"
+        },
+        {
+            "source": "/vocabulary",
+            "destination": "/tools/repositories"
+        }
+    ],
     "navigation": {
         "tabs": [
             {
@@ -33,90 +223,88 @@
                     {
                         "group": "Get Started",
                         "pages": [
-                            "index",
-                            "api-keys"
+                            "get-started/arc-agi-3-overview",
+                            "get-started/start-here"
                         ]
                     },
                     {
-                        "group": "Core Concepts",
+                        "group": "Theory",
                         "pages": [
-                            {
-                                "group": "Games",
-                                "icon": "gamepad-2",
-                                "pages": [
-                                    "game-schema",
-                                    "available-games",
-                                    "actions"
-                                ]
-                            },
-                            {
-                                "group": "Scoring",
-                                "icon": "trophy",
-                                "pages": [
-                                    "methodology",
-                                    "scorecards"
-                                ]
-                            },
-                            "recordings",
-                            {
-                                "group": "Agents",
-                                "icon": "bot",
-                                "pages": [
-                                    "agents-quickstart",
-                                    "llm_agents",
-                                    "benchmarking-agent",
-                                    {
-                                        "group": "Partner Templates",
-                                        "icon": "copy",
-                                        "pages": [
-                                            "partner_templates/agentops",
-                                            "partner_templates/huggingface",
-                                            "partner_templates/anthropic",
-                                            "partner_templates/langchain",
-                                            "partner_templates/gpt-oss-kaggle"
-                                        ]
-                                    },
-                                    "create-agent"
-                                ]
-                            }
+                            "theory/intro-to-games",
+                            "theory/observations",
+                            "theory/action-space",
+                            "theory/scoring"
                         ]
                     },
                     {
-                        "group": "Further Reading",
+                        "group": "Tools",
                         "pages": [
-                            "local-vs-online",
-                            "full-play-test",
-                            "swarms",
-                            "arc-prize-2026"
-                        ]
-                    },
-                    {
-                        "group": "Learn More",
-                        "pages": [
-                            "arc-agi-3",
-                            "vocabulary"
+                            "tools/repositories",
+                            "tools/recordings",
+                            "tools/api-keys"
                         ]
                     },
                     {
                         "group": "Community",
                         "pages": [
-                            "feature-requests",
-                            "contributing",
-                            "changelog"
+                            "community/contributing",
+                            "community/feature-requests",
+                            "community/changelog"
                         ]
                     }
                 ]
             },
             {
-                "tab": "ARC-AGI Toolkit",
+                "tab": "Kaggle Starter",
+                "groups": [
+                    {
+                        "group": "Competition",
+                        "pages": [
+                            "tools/ARC-AGI-3-Kaggle-Starter/arc-prize-2026"
+                        ]
+                    }
+                ]
+            },
+            {
+                "tab": "Agents",
                 "groups": [
                     {
                         "group": "Get Started",
                         "pages": [
-                            "toolkit/overview",
-                            "toolkit/minimal",
-                            "toolkit/competition_mode",
-                            "toolkit/listen_and_serve"
+                            "tools/ARC-AGI-3-Agents/agents-quickstart",
+                            "tools/ARC-AGI-3-Agents/create-agent",
+                            "tools/ARC-AGI-3-Agents/llm_agents"
+                        ]
+                    },
+                    {
+                        "group": "Guides",
+                        "pages": [
+                            "tools/ARC-AGI-3-Agents/swarms"
+                        ]
+                    },
+                    {
+                        "group": "Partner Templates",
+                        "pages": [
+                            "tools/ARC-AGI-3-Agents/partner_templates/agentops",
+                            "tools/ARC-AGI-3-Agents/partner_templates/anthropic",
+                            "tools/ARC-AGI-3-Agents/partner_templates/gpt-oss-kaggle",
+                            "tools/ARC-AGI-3-Agents/partner_templates/huggingface",
+                            "tools/ARC-AGI-3-Agents/partner_templates/langchain"
+                        ]
+                    }
+                ]
+            },
+            {
+                "tab": "Toolkit",
+                "groups": [
+                    {
+                        "group": "Get Started",
+                        "pages": [
+                            "tools/ARC-AGI-Toolkit/overview",
+                            "tools/ARC-AGI-Toolkit/minimal",
+                            "tools/ARC-AGI-Toolkit/competition_mode",
+                            "tools/ARC-AGI-Toolkit/listen_and_serve",
+                            "tools/ARC-AGI-Toolkit/local-vs-online"
                         ]
                     },
                     {
@@ -125,47 +313,60 @@
                             {
                                 "group": "Games",
                                 "pages": [
-                                    "toolkit/list-games",
-                                    "add_game",
-                                    "edit_games"
+                                    "tools/ARC-AGI-Toolkit/list-games",
+                                    "tools/ARC-AGI-Toolkit/add_game",
+                                    "tools/ARC-AGI-Toolkit/edit_games",
+                                    "tools/ARC-AGI-Toolkit/render-games"
                                 ]
                             },
                             {
                                 "group": "Scorecards",
                                 "pages": [
-                                    "toolkit/get-scorecard",
-                                    "toolkit/create-scorecard",
-                                    "toolkit/close-scorecard"
+                                    "tools/ARC-AGI-Toolkit/scorecards",
+                                    "tools/ARC-AGI-Toolkit/get-scorecard",
+                                    "tools/ARC-AGI-Toolkit/create-scorecard",
+                                    "tools/ARC-AGI-Toolkit/close-scorecard"
                                 ]
                             },
                             {
                                 "group": "Actions",
                                 "pages": [
-                                    "toolkit/list-actions",
-                                    "toolkit/submit-action"
+                                    "tools/ARC-AGI-Toolkit/list-actions",
+                                    "tools/ARC-AGI-Toolkit/submit-action"
                                 ]
-                            },
-                            "toolkit/render-games"
+                            }
                         ]
                     },
                     {
                         "group": "API Reference",
                         "pages": [
-                            "toolkit/arc_agi",
-                            "toolkit/environment_wrapper"
+                            "tools/ARC-AGI-Toolkit/arc_agi",
+                            "tools/ARC-AGI-Toolkit/environment_wrapper"
                         ]
                     }
                 ]
             },
             {
                 "tab": "REST API",
-                "openapi": "arc3v1.yaml",
+                "openapi": "REST-API/arc3v1.yaml",
                 "groups": [
                     {
                         "group": "Using the API",
                         "pages": [
-                            "rest_overview",
-                            "rate_limits"
+                            "REST-API/rest_overview",
+                            "REST-API/rate_limits",
+                            "REST-API/full-play-test"
+                        ]
+                    }
+                ]
+            },
+            {
+                "tab": "Benchmarking",
+                "groups": [
+                    {
+                        "group": "Benchmarking",
+                        "pages": [
+                            "tools/ARC-AGI-3-Benchmarking/benchmarking-agent"
                         ]
                     }
                 ]
